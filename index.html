@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>От замысла к сцене — семинар современной хореографии</title>
+<title>От замысла к сцене — семинар современной хореографии</title>
 <meta name="description" content="Семинар современной хореографии: от рождения идеи, музыки и пластического языка до драматургии, партнеринга и диалога со зрителем.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -143,7 +143,7 @@
   .about{background:var(--bg-2);padding:clamp(70px,11vh,130px) 0}
   .about p{
     font-size:clamp(20px,2.6vw,34px);font-weight:400;line-height:1.4;
-    max-width:1000px;letter-spacing:-.01em;
+    max-width:1000px;letter-spacing:-.01em;text-align:justify;
   }
   .about .brand-name{color:var(--violet-2);font-weight:700}
   .about .soft{color:var(--dim)}
@@ -171,6 +171,50 @@
 
   /* ===== solo work ===== */
   .solo{padding:0 0 clamp(70px,11vh,130px)}
+
+  /* ===== hosts ===== */
+  .hosts{padding:clamp(70px,11vh,130px) 0;background:var(--bg-2);border-block:1px solid var(--hair);text-align:center}
+  .hosts .section-head{display:block;max-width:none;text-align:center;padding-bottom:clamp(30px,4vh,44px)}
+  .hosts .section-head p{margin:18px auto 0;max-width:62ch}
+  .hosts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:860px;margin:0 auto}
+  .host{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--hair)}
+  .host img{
+    width:100%;aspect-ratio:4/4.7;object-fit:cover;display:block;
+    filter:grayscale(1) contrast(1.08) brightness(.88);
+    transition:filter .8s,transform 1.1s cubic-bezier(.19,1,.22,1);
+  }
+  .host:hover img{filter:grayscale(.25) brightness(.95);transform:scale(1.03)}
+  .host::before{
+    content:"";position:absolute;inset:0;border-radius:20px;
+    background:linear-gradient(200deg,rgba(109,40,217,.35),rgba(6,6,9,.1) 55%,rgba(6,6,9,.85));
+    mix-blend-mode:multiply;pointer-events:none;
+  }
+  .host::after{
+    content:"";position:absolute;inset:0;border-radius:20px;
+    background:radial-gradient(55% 40% at 55% 30%,rgba(168,85,247,.28),transparent 70%);
+    mix-blend-mode:screen;pointer-events:none;
+  }
+  .host figcaption{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;
+    padding:22px 24px;text-align:center;background:linear-gradient(transparent,rgba(4,4,6,.85));
+  }
+  .host figcaption b{display:block;font-size:clamp(19px,1.8vw,26px);font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+  .host figcaption span{color:var(--violet-2);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+  .host-creds{
+    list-style:none;display:inline-grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(24px,3vw,48px);
+    text-align:left;
+  }
+  .host-creds li{
+    position:relative;padding-left:26px;color:var(--dim);font-size:.95rem;
+  }
+  .host-creds li::before{content:"◆";position:absolute;left:0;top:2px;color:var(--violet);font-size:9px}
+  .hosts-note{
+    margin:clamp(30px,4vh,46px) auto 0;max-width:640px;
+    font-family:var(--serif);font-style:italic;
+    font-size:clamp(19px,2vw,26px);line-height:1.45;color:var(--ink);
+  }
+  .hosts-note b{color:var(--violet-2);font-weight:500}
 
   /* ===== program ===== */
   .section-head{
@@ -348,6 +392,7 @@
     .partner-grid{grid-template-columns:1fr}
     .cards .card{grid-column:span 3 !important}
     .lab-grid,.who-grid{grid-template-columns:repeat(2,1fr)}
+    .host-creds{grid-template-columns:1fr}
   }
   @media(max-width:680px){
     .nav-links a{display:none}
@@ -355,6 +400,7 @@
     .card{grid-column:span 6 !important}
     .stats{grid-template-columns:1fr 1fr}
     .lab-grid,.who-grid{grid-template-columns:1fr}
+    .hosts-grid{grid-template-columns:1fr}
     .strip-row{grid-template-columns:1fr 1fr;height:auto}
     .strip-row figure{grid-column:auto !important;height:170px}
   }
@@ -366,7 +412,7 @@
   <a class="brand" href="#top">
     <img class="brand-logo" src="md/gcnt-logo.png" id="brandLogo" alt="Логотип ГЦНТ"
          onerror="this.remove()" onload="this.classList.add('on')">
-    <span>От замысла к сцене</span>
+    <span>От замысла к сцене</span>
   </a>
   <div class="nav-links">
     <a href="#program">Программа</a>
@@ -382,11 +428,11 @@
     <div>
       <span class="overline">Семинар современной хореографии</span>
       <h1 style="margin-top:22px">
-        <span class="grad-text">От замысла</span><br>к сцене
+        <span class="grad-text">От замысла</span><br>к сцене
       </h1>
       <p>
-        Исследование современной хореографии: от рождения идеи, музыки и пластического
-        языка — до драматургии, партнеринга и диалога со зрителем.
+        Исследование современной хореографии: от&nbsp;рождения идеи, музыки и пластического
+        языка&nbsp;— до&nbsp;драматургии, партнёринга и диалога со&nbsp;зрителем.
       </p>
       <a class="btn" href="https://forms.yandex.ru/cloud/6b06546e28697b014b54485a" target="_blank" rel="noopener">Подать заявку →</a>
       <a class="btn ghost" style="margin-left:12px" href="#program">Смотреть программу</a>
@@ -401,8 +447,8 @@
 <!-- ============ TICKER ============ -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span>Рождение идеи</span><span>Музыка как основа</span><span>От идеи к движению</span><span>Драматургия</span><span>Диалог со зрителем</span><span>Партнеринг</span><span>Сценический образ</span>
-    <span>Рождение идеи</span><span>Музыка как основа</span><span>От идеи к движению</span><span>Драматургия</span><span>Диалог со зрителем</span><span>Партнеринг</span><span>Сценический образ</span>
+    <span>Рождение идеи</span><span>Музыка как основа</span><span>От идеи к движению</span><span>Драматургия</span><span>Диалог со зрителем</span><span>Партнеринг</span><span>Сценический образ</span>
+    <span>Рождение идеи</span><span>Музыка как основа</span><span>От идеи к движению</span><span>Драматургия</span><span>Диалог со зрителем</span><span>Партнеринг</span><span>Сценический образ</span>
   </div>
 </div>
 
@@ -410,11 +456,11 @@
 <section class="about">
   <div class="wrap">
     <p class="rv">
-      <span class="brand-name">«От замысла к сцене»</span> — это профессиональное
-      погружение в процесс создания современной хореографии.
-      <span class="soft">Хореография начинается не с движения, а с импульса — темы, ритма, образа.
+      <span class="brand-name">«От замысла к сцене»</span> — это профессиональное
+      погружение в процесс создания современной хореографии.
+      <span class="soft">Хореография начинается не с движения, а с импульса — темы, ритма, образа.
       Семинар показывает весь путь: как творческое ощущение становится языком тела,
-      а тело — разговором со зрителем.</span>
+      а тело — разговором со&nbsp;зрителем.</span>
     </p>
   </div>
 </section>
@@ -427,6 +473,48 @@
   <div class="stat rv sl2"><b>06</b><span>этапов практической лаборатории</span></div>
 </section>
 
+<!-- ============ HOSTS ============ -->
+<section class="hosts" id="hosts">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="overline rv">Ведущие семинара</span>
+        <h2 class="rv sl">Практика от<br><span class="grad-text">профессионалов сцены</span></h2>
+      </div>
+      <p class="rv sl2">София и Максим Лисовины — хореографы, танцовщики и артисты балета Красноярского музыкального театра.</p>
+    </div>
+
+    <div class="hosts-grid">
+      <figure class="host rv">
+        <img src="IMG_5383.jpg" alt="София Лисовина">
+        <figcaption>
+          <span>Хореограф · Танцовщица</span>
+          <b>София Лисовина</b>
+        </figcaption>
+      </figure>
+      <figure class="host rv sl">
+        <img src="IMG_6459.jpg" alt="Максим Лисовин">
+        <figcaption>
+          <span>Хореограф · Танцовщик</span>
+          <b>Максим Лисовин</b>
+        </figcaption>
+      </figure>
+    </div>
+
+    <ul class="host-creds rv">
+      <li>Артисты балета Красноярского музыкального театра</li>
+      <li>Создатели и участники танцевального проекта «PARALIS»</li>
+      <li>Участники танцевальной компании «САМО»</li>
+      <li>Номинанты Российской национальной театральной премии<br>«Золотая&nbsp;маска»</li>
+    </ul>
+
+    <p class="hosts-note rv">
+      <b>Сценический опыт — основа семинара.</b><br>Каждый&nbsp;блок построен на реальной
+      практике создания постановок и авторском подходе Лисовиных к современной хореографии.
+    </p>
+  </div>
+</section>
+
 <!-- ============ FOR WHOM ============ -->
 <section class="who" id="who">
   <div class="wrap">
@@ -435,13 +523,13 @@
         <span class="overline rv">Участники</span>
         <h2 class="rv sl">Для кого <span class="grad-text">семинар</span></h2>
       </div>
-      <p class="rv sl2">Семинар открыт разному опыту: от руководителей коллективов и профессиональных исполнителей до тех, кто только присматривается к современной хореографии.</p>
+      <p class="rv sl2">Семинар открыт разному опыту: от руководителей коллективов и профессиональных исполнителей до&nbsp;тех, кто&nbsp;только присматривается к&nbsp;современной хореографии.</p>
     </div>
 
     <div class="who-grid">
-      <div class="step rv"><span class="step-num">01</span><h3>Руководители хореографических коллективов</h3><p>Постановочные инструменты: замысел, драматургия и партнёринг как рабочий метод для постановок своего коллектива.</p></div>
-      <div class="step rv sl"><span class="step-num">02</span><h3>Исполнители современного танца</h3><p>Глубже понимать драматургию номера, развить собственную пластическую речь и осознанное партнёрское взаимодействие.</p></div>
-      <div class="step rv sl2"><span class="step-num">03</span><h3>Любители современной хореографии</h3><p>Системный вход в практику: путь от первого импульса и идеи движения до сценического показа — без формальных барьеров.</p></div>
+      <div class="step rv"><span class="step-num">01</span><h3>Руководители хореографических коллективов</h3><p>Постановочные инструменты: замысел, драматургия и партнёринг как рабочий метод для постановок своего коллектива.</p></div>
+      <div class="step rv sl"><span class="step-num">02</span><h3>Исполнители современного танца</h3><p>Глубже понимать драматургию номера, развить собственную пластическую речь и осознанное партнёрское взаимодействие.</p></div>
+      <div class="step rv sl2"><span class="step-num">03</span><h3>Любители современной хореографии</h3><p>Системный вход в практику: путь от первого импульса и идеи движения до сценического показа — без формальных барьеров.</p></div>
     </div>
   </div>
 </section>
@@ -454,7 +542,6 @@
         <span class="overline rv">Направление I</span>
         <h2 class="rv sl">Как рождается<br><span class="grad-text">постановка</span></h2>
       </div>
-      <p class="rv sl2">Пять опор одного замысла: идея, музыка, движение, драматургия и зритель — каждый блок отдельной карточкой.</p>
       <a class="btn rv sl2" style="margin-top:22px" href="https://forms.yandex.ru/cloud/6b06546e28697b014b54485a" target="_blank" rel="noopener">Подать заявку →</a>
     </div>
 
@@ -467,8 +554,8 @@
         </div>
         <div class="card-body">
           <h3>Рождение идеи</h3>
-          <p>Где искать вдохновение, как сформулировать тему и художественный замысел. Как превратить творческий импульс в основу будущей постановки.</p>
-          <a class="card-link" href="#lab">В лабораторию</a>
+          <p>Где искать вдохновение, как сформулировать тему и художественный замысел. Как превратить творческий импульс в основу будущей постановки.</p>
+          <a class="card-link" href="#lab">В лабораторию</a>
         </div>
       </article>
 
@@ -479,8 +566,8 @@
         </div>
         <div class="card-body">
           <h3>Музыка как основа</h3>
-          <p>Как выбирать музыкальный материал, слышать образы, ритмы, настроение и драматургию. Как находить в музыке импульсы для движения.</p>
-          <a class="card-link" href="#lab">В лабораторию</a>
+          <p>Как выбирать музыкальный материал, слышать образы, ритмы, настроение и драматургию. Как находить в музыке импульсы для движения.</p>
+          <a class="card-link" href="#lab">В лабораторию</a>
         </div>
       </article>
 
@@ -490,9 +577,9 @@
           <img src="IMG_2378.jpg" alt="Исследование движения">
         </div>
         <div class="card-body">
-          <h3>От идеи к движению</h3>
-          <p>Как найти пластический язык и хореографическую лексику. Как перевести замысел в движение и создать собственную систему пластических образов.</p>
-          <a class="card-link" href="#lab">В лабораторию</a>
+          <h3>От идеи к движению</h3>
+          <p>Как найти пластический язык и хореографическую лексику. Как перевести замысел в движение и создать собственную систему пластических образов.</p>
+          <a class="card-link" href="#lab">В лабораторию</a>
         </div>
       </article>
 
@@ -503,8 +590,8 @@
         </div>
         <div class="card-body">
           <h3>Постановочная драматургия</h3>
-          <p>Как выстроить композицию, развитие действия, кульминацию и финал. Как соединить отдельные эпизоды в целостное сценическое произведение.</p>
-          <a class="card-link" href="#lab">В лабораторию</a>
+          <p>Как выстроить композицию, развитие действия, кульминацию и финал. Как соединить отдельные эпизоды в целостное сценическое произведение.</p>
+          <a class="card-link" href="#lab">В лабораторию</a>
         </div>
       </article>
 
@@ -514,9 +601,9 @@
           <img src="IMG_1450.jpg" alt="Танцовщица и свет">
         </div>
         <div class="card-body">
-          <h3>Диалог со зрителем</h3>
-          <p>Как сделать, чтобы зритель не просто увидел движение, а понял и почувствовал задуманное. Как пластика, композиция и образ передают смысл.</p>
-          <a class="card-link" href="#lab">В лабораторию</a>
+          <h3>Диалог со зрителем</h3>
+          <p>Как сделать, чтобы зритель не просто увидел движение, а понял и почувствовал задуманное. Как пластика, композиция и образ передают смысл.</p>
+          <a class="card-link" href="#lab">В лабораторию</a>
         </div>
       </article>
 
@@ -526,9 +613,9 @@
           <img src="IMG_5383.jpg" alt="Работа с исполнителем">
         </div>
         <div class="card-body">
-          <h3>Работа с исполнителем</h3>
-          <p>Как увлечь танцовщика идеей, раскрыть его творческий потенциал и добиться осмысленного воплощения замысла.</p>
-          <a class="card-link" href="#lab">В лабораторию</a>
+          <h3>Работа с исполнителем</h3>
+          <p>Как увлечь танцовщика идеей, раскрыть его творческий потенциал и добиться осмысленного воплощения замысла.</p>
+          <a class="card-link" href="#lab">В лабораторию</a>
         </div>
       </article>
 
@@ -548,16 +635,16 @@
         <span class="overline rv">Направление II</span>
         <h2 class="rv sl">Партнеринг:<br><span class="grad-text">язык взаимодействия</span></h2>
         <p class="lead rv sl2">
-          Партнеринг — центральная практическая тема семинара. Не набор трюков,
-          а язык: способ строить пространство, драматургию и сценический образ
+          Партнеринг — центральная практическая тема семинара. Не&nbsp;набор трюков,
+          а язык: способ строить пространство, драматургию и сценический образ
           через контакт двух исполнителей.
         </p>
         <ul class="plist rv">
-          <li><i>01</i> Партнеринг как композиционный приём и его место в структуре произведения</li>
+          <li><i>01</i> Партнеринг как композиционный приём и его место в&nbsp;структуре произведения</li>
           <li><i>02</i> Архитектура взаимодействия двух исполнителей</li>
-          <li><i>03</i> Вес, опора, баланс и доверие</li>
-          <li><i>04</i> Импульс, передача энергии и развитие движения</li>
-          <li><i>05</i> Партнеринг как инструмент раскрытия драматургии и сценического образа</li>
+          <li><i>03</i> Вес, опора, баланс и доверие</li>
+          <li><i>04</i> Импульс, передача энергии и развитие движения</li>
+          <li><i>05</i> Партнеринг как инструмент раскрытия драматургии и&nbsp;сценического образа</li>
           <li><i>06</i> Выразительные возможности партнерского взаимодействия</li>
         </ul>
         <a class="btn" style="margin-top:30px" href="https://forms.yandex.ru/cloud/6b06546e28697b014b54485a" target="_blank" rel="noopener">Подать заявку →</a>
@@ -572,24 +659,24 @@
     <div class="section-head" style="padding-top:0">
       <div>
         <span class="overline rv">Практическая лаборатория</span>
-        <h2 class="rv sl">От замысла — к движению,<br>от движения — <span class="grad-text">к сцене</span></h2>
+        <h2 class="rv sl">От замысла — к движению,<br>от движения — <span class="grad-text">к сцене</span></h2>
       </div>
-      <p class="rv sl2">Творческая лаборатория, в которой участники исследуют взаимосвязь идеи, музыки, пластики, композиции и партнеринга.</p>
+      <p class="rv sl2">Творческая лаборатория, в которой участники исследуют взаимосвязь идеи, музыки, пластики, композиции и партнеринга.</p>
     </div>
 
     <div class="lab-grid">
-      <div class="step rv"><span class="step-num">01</span><h3>Замысел</h3><p>Поиск художественной идеи и формирование замысла.</p></div>
+      <div class="step rv"><span class="step-num">01</span><h3>Замысел</h3><p>Поиск художественной идеи и формирование замысла.</p></div>
       <div class="step rv sl"><span class="step-num">02</span><h3>Музыкальный материал</h3><p>Анализ музыкального материала: образ, ритм, настроение.</p></div>
-      <div class="step rv sl2"><span class="step-num">03</span><h3>Пластический язык</h3><p>Поиск пластического языка, лексики и выразительных средств.</p></div>
-      <div class="step rv"><span class="step-num">04</span><h3>Партнеринг</h3><p>Исследование партнерского взаимодействия и передачи энергии.</p></div>
-      <div class="step rv sl"><span class="step-num">05</span><h3>Композиция</h3><p>Построение композиции и драматургии: от эпизода — к целому.</p></div>
-      <div class="step rv sl2"><span class="step-num">06</span><h3>Сценический образ</h3><p>Создание выразительного сценического образа и выход на сцену.</p></div>
+      <div class="step rv sl2"><span class="step-num">03</span><h3>Пластический язык</h3><p>Поиск пластического языка, лексики и выразительных средств.</p></div>
+      <div class="step rv"><span class="step-num">04</span><h3>Партнеринг</h3><p>Исследование партнерского взаимодействия и передачи энергии.</p></div>
+      <div class="step rv sl"><span class="step-num">05</span><h3>Композиция</h3><p>Построение композиции и драматургии: от эпизода — к целому.</p></div>
+      <div class="step rv sl2"><span class="step-num">06</span><h3>Сценический образ</h3><p>Создание выразительного сценического образа и выход на сцену.</p></div>
     </div>
 
     <div class="lab-cta rv">
       <p>
-        <b>Акцент — на практике.</b> Каждый этап завершается применением полученных
-        знаний в собственной хореографической деятельности участников.
+        <b>Акцент — на практике.</b> Каждый этап завершается применением полученных
+        знаний в собственной хореографической деятельности участников.
       </p>
       <div style="display:flex;gap:14px;flex-wrap:wrap">
         <a class="btn" href="https://forms.yandex.ru/cloud/6b06546e28697b014b54485a" target="_blank" rel="noopener">Подать заявку →</a>
@@ -605,16 +692,16 @@
     <div class="section-head">
       <div>
         <span class="overline rv">Завершающий модуль</span>
-        <h2 class="rv sl">Самостоятельная работа<br><span class="grad-text">с произведением</span></h2>
+        <h2 class="rv sl">Самостоятельная работа<br><span class="grad-text">с произведением</span></h2>
       </div>
-      <p class="rv sl2">После лаборатории участники продолжают работать с созданным произведением уже самостоятельно — с опорой на инструменты семинара.</p>
+      <p class="rv sl2">После лаборатории участники продолжают работать с созданным произведением уже самостоятельно — с опорой на инструменты семинара.</p>
       <a class="btn rv sl2" style="margin-top:22px" href="https://forms.yandex.ru/cloud/6b06546e28697b014b54485a" target="_blank" rel="noopener">Подать заявку →</a>
     </div>
 
     <div class="lab-grid">
-      <div class="step rv"><span class="step-num">07</span><h3>Репетиционный процесс</h3><p>Самостоятельное ведение работы над созданным в лаборатории произведением своей команды.</p></div>
-      <div class="step rv sl"><span class="step-num">08</span><h3>Доработка замысла</h3><p>Уточнение композиции, драматургии, партнёринга и сценического образа на репетициях.</p></div>
-      <div class="step rv sl2"><span class="step-num">09</span><h3>Путь к показу</h3><p>Доведение номера до публичного показа и осмысление результата.</p></div>
+      <div class="step rv"><span class="step-num">07</span><h3>Репетиционный процесс</h3><p>Самостоятельное ведение работы над созданным в лаборатории произведением своей команды.</p></div>
+      <div class="step rv sl"><span class="step-num">08</span><h3>Доработка замысла</h3><p>Уточнение композиции, драматургии, партнёринга и сценического образа на репетициях.</p></div>
+      <div class="step rv sl2"><span class="step-num">09</span><h3>Путь к показу</h3><p>Доведение номера до публичного показа и осмысление результата.</p></div>
     </div>
   </div>
 </section>
@@ -635,7 +722,7 @@
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap rv">
-    <div class="fin"><small>Семинар · Современная хореография</small>От замысла —<br><span class="grad-text">к сцене</span></div>
+    <div class="fin"><small>Семинар · Современная хореография</small>От замысла —<br><span class="grad-text">к сцене</span></div>
     <a class="btn" style="margin-top:34px" href="https://forms.yandex.ru/cloud/6b06546e28697b014b54485a" target="_blank" rel="noopener">Подать заявку →</a>
     <div class="foot-contacts">
       <span>г. Красноярск, ул. Ленина, 167</span>
